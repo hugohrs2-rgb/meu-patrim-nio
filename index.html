@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.json">
+<title>Meu Patrimônio V7</title>
+<style>
+body{margin:0;background:#0f172a;color:white;font-family:-apple-system,sans-serif}
+header{padding:20px;background:#111827}
+nav{display:flex;gap:8px;padding:12px;overflow:auto}
+button{padding:10px 14px;border:none;border-radius:12px}
+.card{background:#1f2937;margin:12px;padding:16px;border-radius:18px}
+input,select{width:100%;padding:10px;margin:6px 0;border-radius:10px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h2>Meu Patrimônio V7</h2></header>
+<nav>
+<button onclick="show('dash')">Dashboard</button>
+<button onclick="show('gastos')">Gastos</button>
+<button onclick="show('invest')">Investimentos</button>
+<button onclick="show('metas')">Metas</button>
+</nav>
+
+<div id="dash" class="card">Dashboard Premium<br><br>Patrimônio, gráficos e resumo.</div>
+
+<div id="gastos" class="card hidden">
+<h3>Novo Lançamento</h3>
+<select id="tipo"><option>Receita</option><option>Despesa</option><option>Investimento</option></select>
+<input id="valor" placeholder="Valor">
+<button onclick="salvar()">Salvar</button>
+<div id="lista"></div>
+</div>
+
+<div id="invest" class="card hidden">
+<h3>Investimentos</h3>
+<p>Reserva de emergência</p>
+<p>CDB • Tesouro • Ações</p>
+</div>
+
+<div id="metas" class="card hidden">
+<h3>Metas Financeiras</h3>
+<p>Crie e acompanhe objetivos.</p>
+</div>
+
+<script>
+function show(id){
+document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+let dados=JSON.parse(localStorage.getItem('v7')||'[]');
+function salvar(){
+dados.push({tipo:tipo.value,valor:valor.value});
+localStorage.setItem('v7',JSON.stringify(dados));
+render();
+}
+function render(){
+lista.innerHTML=dados.map(d=>`<p>${d.tipo}: R$ ${d.valor}</p>`).join('');
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+render();
+</script>
+</body>
+</html>
